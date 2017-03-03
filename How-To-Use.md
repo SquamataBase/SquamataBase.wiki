@@ -1,11 +1,15 @@
 ## Contents
 
-1. [The Taxonomy module](#taxonomy-module)
-2. [The Specimen module](#specimen-module)
-3. [The FoodRecord module](#foodrecord-module)
-4. [The Bibliography module](#bibliography-module)
-5. [The Geography module](#geography-module)
-6. [The Glossary module](#glossary-module)
+1. [A primer on modules and models](#primer)
+2. [The Taxonomy module](#taxonomy-module)
+3. [The Specimen module](#specimen-module)
+4. [The FoodRecord module](#foodrecord-module)
+5. [The Bibliography module](#bibliography-module)
+6. [The Geography module](#geography-module)
+7. [The Glossary module](#glossary-module)
+
+## Primer
+A _module_ is a collection of _models_. A model has _attributes_ that contain data. We can create multiple models to separate different types of data, and data in one model can reference data in another. A model _object_ is a particular instance of the model. To make a spreadsheet analogy: the spreadsheet is the model, the columns are the model attributes, and the rows are the model objects.
 
 ## Taxonomy module
 The taxonomy used in SquamataBase is derived from the [Catalogue of Life](http://catalogueoflife.org/col). 
@@ -55,7 +59,7 @@ Each `Specimen` object has the following attributes:
 - `id`  
 An integer that uniquely identifies the specimen.
 - `taxon`  
-The taxon that the specimen belongs to. This attribute links to the `Taxon` model.
+The taxon that the specimen belongs to. This attribute is a reference to the `Taxon` model.
 - `verbatim_name`  
 The verbatim taxon identification as reported in the original reference ([discussed below](#bibliography-module)).
 - `ambiguous`  
@@ -136,7 +140,10 @@ An abbreviation
 - `address`  
 An address. 
 
+`Specimen` objects don't have a lot of context by themselves. Instead, we are typically interested in the natural history observations recorded for specimens. That brings us to the "food record" module.
+
 ## FoodRecord module
+A "food record" is a predator-prey observation: one specimen (the predator) is observed eating another specimen (the prey).
 
 ## Bibliography module
 
