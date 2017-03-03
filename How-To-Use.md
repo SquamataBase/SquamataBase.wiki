@@ -94,7 +94,7 @@ specimen.vouchers
 ```
 
 This particular specimen has additional measurements and is represented by a voucher specimen. Because each specimen can be associated with multiple measurements and multiple vouchers, these data are actually stored in two additional model objects called `SpecimenMeasurement` and `SpecimenVoucher`. Both objects are very simple.
-Each `SpecimenMeasurement` object has a:
+Each `SpecimenMeasurement` object has:
 - `id`  
 A unique integer id.
 - `specimen`  
@@ -108,13 +108,33 @@ The units of measurement.
 - `verbatim_value`  
 The measurement value as reported in the original data source.
 
-And each `SpecimenVoucher` object has a:
+And each `SpecimenVoucher` object has:
 - `id`  
 A unique integer id.
 - `specimen`  
 A reference to the `Specimen` object it is associated with.
 - `voucher`  
 A reference to the `Voucher` object it is associated with.
+
+We haven't discussed `Voucher` objects but they are stand-alone data objects each having:
+- `id`  
+A unique integer id.
+- `museum`  
+A reference to a `Museum`.
+- `catalog_number`  
+The museum's accession code that uniquely identifies the voucher in their collection. 
+- `field_number`  
+The code assigned to the voucher by the collector before it was officially accessioned in the museum's collection.
+
+And finally a `Museum` object has:
+- `id`  
+A unique integer id.  
+- `museum_name`  
+A name.
+- `museum_abbr`  
+An abbreviation
+- `address`  
+An address. 
 
 ## FoodRecord module
 
