@@ -59,6 +59,10 @@ A reference to the `OntologyTerm` object that ends the relationship.
 - `relationship`  
 A reference to the `OntologyRelationship` object describing the relationship between the two terms.
 
+Currently, the ontologies in SquamataBase are very simple and don't really make use of relationships.
+
+Below, in the descriptions of other models, whenever a data attribute references a controlled term it will have a flag that looks like: `controlled term:[collection name]`
+
 ## Taxonomy module
 The taxonomy used in SquamataBase is derived from the [Catalogue of Life](http://catalogueoflife.org/col). 
 The `Taxonomy` module contains the `Taxon` model. Each `Taxon` object has the following attributes:
@@ -114,17 +118,17 @@ The verbatim taxon identification as reported in the original reference ([discus
 A boolean flag that indicates whether or not the original identification of the specimen was uncertain.  
 - `count`  
 The number of individual organisms comprising the specimen.
-- `lifestage`  
+- `lifestage` (controlled term:life_stages)  
 The lifestage of the individual(s) comprising the specimen.
-- `sex`  
+- `sex` (controlled term:sexes)  
 The sex of the individual(s) comprising the specimen.
 - `mass`  
 The mass of the individual(s) comprising the specimen.
-- `mass_unit`  
+- `mass_unit` (controlled term:measurement_units)  
 The unit of measurement for `mass`.
 - `volume`  
 The volume of the individual(s) comprising the specimen.
-- `volume_unit`  
+- `volume_unit` (controlled term:measurement_units)   
 The unit of measurement for `volume`.
 
 Each specimen may have additional measurements or be associated with vouchers in a natural history collection. These can be accessed using the `measurements` and `vouchers` properties of each `Specimen` object. Here are some examples:
@@ -151,11 +155,11 @@ Each `SpecimenMeasurement` object has:
 A unique integer id.
 - `specimen`  
 A reference to the `Specimen` object it is associated with.
-- `measurement_type`  
+- `measurement_type` (controlled term:measurement_types)  
 The type of measurement it represents.
 - `measurement_value`  
 The actual measurement.
-- `measurement_unit`  
+- `measurement_unit` (controlled term:measurement_units)  
 The units of measurement.
 - `verbatim_value`  
 The measurement value as reported in the original data source.
@@ -198,15 +202,15 @@ A unique integer id.
 A reference to a `Specimen` doing the eating.
 - `prey`  
 A reference to a `Specimen` being eaten.
-- `basis` (controlled term)    
+- `basis` (controlled term:observation_methods)    
 The evidence used to support the observation (e.g. dissection of a museum voucher specimen).
-- `context` (controlled term)  
+- `context` (controlled term:observation_contexts)  
 Whether the observation was directly observed or inferred from evidence after the fact.
-- `conditions` (controlled term)  
+- `conditions` (controlled term:predation_contexts)  
 Whether the observation took place under natural or captive conditions.
-- `outcome` (controlled term)  
+- `outcome` (controlled term:predation_outcomes)  
 The outcome of the predator-prey interaction (e.g. was the prey eaten or did it manage to escape?).
-- `ingestion_direction` (controlled term)  
+- `ingestion_direction` (controlled term:ingestion_orientations)  
 The orientation in which the prey was eaten (e.g. headfirst).
 - `locality`  
 A reference to the `Locality` where the predation event occurred.
@@ -216,13 +220,13 @@ The date the predation took place.
 The time predation began.
 - `end_time`  
 The time predation ended.
-- `habitat` (controlled term)  
+- `habitat` (controlled term:habitats)  
 The foraging habitat where predation occurred (e.g. terrestrial).
 - `verbatim_habitat`  
 The actual (usually more detailed) habitat description provided in the original reference.
-- `prey_capture_mode` (controlled term)  
+- `prey_capture_mode` (controlled term:prey_capture_modes)  
 The manner in which the predator captured the prey (e.g. ambush).
-- `prey_handle_mode` (controlled term)  
+- `prey_handle_mode` (controlled term:prey_handle_modes)  
 The manner in which the predator subdued the prey after capture (e.g. constriction).
 - `remarks`  
 Additional notes recorded by the researcher who entered the observation into the database.
