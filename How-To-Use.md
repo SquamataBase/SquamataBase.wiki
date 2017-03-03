@@ -236,7 +236,6 @@ The manner in which the predator subdued the prey after capture (e.g. constricti
 Additional notes recorded by the researcher who entered the observation into the database.
 
 ## Bibliography module
-Every food record in SquamataBase originates from an observation published in the primary literature. The purpose of the `Bibliography` module is to maintain a bibliography of these sources.
+Every food record in SquamataBase originates from an observation published in the primary literature. The purpose of the `Bibliography` module is to maintain a bibliography of these sources. Literature sources are stored in a model simply called `Ref`.
 
 ## Geography module
-
