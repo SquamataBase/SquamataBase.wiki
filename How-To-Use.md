@@ -120,7 +120,7 @@ A reference to the `Specimen` object it is associated with.
 - `voucher`  
 A reference to the `Voucher` object it is associated with.
 
-Each `Voucher` object has:
+The rationale for making a separate `Voucher` model is that multiple physical specimens are sometimes stored together under a single voucher number. Each `Voucher` object has:
 - `id`  
 A unique integer id.
 - `museum`  
