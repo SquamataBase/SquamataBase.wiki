@@ -1,4 +1,4 @@
-- [[What is SquamataBase?|https://github.com/SquamataBase/SquamataBase/wiki/What-is-SquamataBase%3F]]
+- [Home](https://github.com/SquamataBase/SquamataBase/wiki/)
 
 - [[The SquamataBase Data Model|https://github.com/SquamataBase/SquamataBase/wiki/The-SquamataBase-Data-Model]]
     - [[The Specimen module|https://github.com/SquamataBase/SquamataBase/wiki/Specimen-module]]
