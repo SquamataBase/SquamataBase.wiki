@@ -1,9 +1,3 @@
 - [Home](https://github.com/SquamataBase/SquamataBase/wiki/)
 - [Getting Started](https://github.com/SquamataBase/SquamataBase/wiki/Getting-Started)
 - [How To Use](https://github.com/SquamataBase/SquamataBase/wiki/How-To-Use)
-- [[The SquamataBase Data Model|https://github.com/SquamataBase/SquamataBase/wiki/The-SquamataBase-Data-Model]]
-    - [[The Specimen module|https://github.com/SquamataBase/SquamataBase/wiki/Specimen-module]]
-    - [[The FoodRecord module|https://github.com/SquamataBase/SquamataBase/wiki/FoodRecord-module]]
-    - [[The Bibliography module|https://github.com/SquamataBase/SquamataBase/wiki/Bibliography-module]]
-    - [[The Geography module|https://github.com/SquamataBase/SquamataBase/wiki/Geography-module]]
-    - [[The Glossary module|https://github.com/SquamataBase/SquamataBase/wiki/Glossary-module]]
