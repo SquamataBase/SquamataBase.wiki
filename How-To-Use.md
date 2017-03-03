@@ -118,19 +118,19 @@ The verbatim taxon identification as reported in the original reference ([discus
 A boolean flag that indicates whether or not the original identification of the specimen was uncertain.  
 - `count`  
 The number of individual organisms comprising the specimen.
-- `lifestage` (controlled term:life_stages)  
+- `lifestage` <sub><sup>(controlled term:life_stages)</sup></sub>  
 The lifestage of the individual(s) comprising the specimen.
-- `sex` (controlled term:sexes)  
+- `sex` <sub><sup>(controlled term:sexes)</sup></sub>  
 The sex of the individual(s) comprising the specimen.
-- `anatomical_part` (controlled term:organism_components)  
+- `anatomical_part` <sub><sup>(controlled term:organism_components)</sup></sub>  
 The component of the individual(s) comprising the specimen (e.g. whole body, skeletal remains, scat).
 - `mass`  
 The mass of the individual(s) comprising the specimen.
-- `mass_unit` (controlled term:measurement_units)  
+- `mass_unit` <sub><sup>(controlled term:measurement_units)</sup></sub>  
 The unit of measurement for `mass`.
 - `volume`  
 The volume of the individual(s) comprising the specimen.
-- `volume_unit` (controlled term:measurement_units)   
+- `volume_unit` <sub><sup>(controlled term:measurement_units)</sup></sub>   
 The unit of measurement for `volume`.
 
 Each specimen may have additional measurements or be associated with vouchers in a natural history collection. These can be accessed using the `measurements` and `vouchers` properties of each `Specimen` object. Here are some examples:
@@ -157,11 +157,11 @@ Each `SpecimenMeasurement` object has:
 A unique integer id.
 - `specimen`  
 A reference to the `Specimen` object it is associated with.
-- `measurement_type` (controlled term:measurement_types)  
+- `measurement_type` <sub><sup>(controlled term:measurement_types)</sup></sub>  
 The type of measurement it represents.
 - `measurement_value`  
 The actual measurement.
-- `measurement_unit` (controlled term:measurement_units)  
+- `measurement_unit` <sub><sup>(controlled term:measurement_units)</sup></sub>  
 The units of measurement.
 - `verbatim_value`  
 The measurement value as reported in the original data source.
@@ -204,15 +204,15 @@ A unique integer id.
 A reference to a `Specimen` doing the eating.
 - `prey`  
 A reference to a `Specimen` being eaten.
-- `basis` (controlled term:observation_methods)    
+- `basis` <sub><sup>(controlled term:observation_methods)</sup></sub>    
 The evidence used to support the observation (e.g. dissection of a museum voucher specimen).
-- `context` (controlled term:observation_contexts)  
+- `context` <sub><sup>(controlled term:observation_contexts)</sup></sub>  
 Whether the observation was directly observed or inferred from evidence after the fact.
-- `conditions` (controlled term:predation_contexts)  
+- `conditions` <sub><sup>(controlled term:predation_contexts)</sup></sub>  
 Whether the observation took place under natural or captive conditions.
-- `outcome` (controlled term:predation_outcomes)  
+- `outcome` <sub><sup>(controlled term:predation_outcomes)</sup></sub>  
 The outcome of the predator-prey interaction (e.g. was the prey eaten or did it manage to escape?).
-- `ingestion_direction` (controlled term:ingestion_orientations)  
+- `ingestion_direction` <sub><sup>(controlled term:ingestion_orientations)</sup></sub>  
 The orientation in which the prey was eaten (e.g. headfirst).
 - `locality`  
 A reference to the `Locality` where the predation event occurred.
@@ -222,13 +222,13 @@ The date the predation took place.
 The time predation began.
 - `end_time`  
 The time predation ended.
-- `habitat` (controlled term:habitats)  
+- `habitat` <sub><sup>(controlled term:habitats)</sup></sub>  
 The foraging habitat where predation occurred (e.g. terrestrial).
 - `verbatim_habitat`  
 The actual (usually more detailed) habitat description provided in the original reference.
-- `prey_capture_mode` (controlled term:prey_capture_modes)  
+- `prey_capture_mode` <sub><sup>(controlled term:prey_capture_modes)</sup></sub>  
 The manner in which the predator captured the prey (e.g. ambush).
-- `prey_handle_mode` (controlled term:prey_handle_modes)  
+- `prey_handle_mode` <sub><sup>(controlled term:prey_handle_modes)</sup></sub>  
 The manner in which the predator subdued the prey after capture (e.g. constriction).
 - `remarks`  
 Additional notes recorded by the researcher who entered the observation into the database.
@@ -237,4 +237,3 @@ Additional notes recorded by the researcher who entered the observation into the
 
 ## Geography module
 
-## Glossary module
