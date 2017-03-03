@@ -1,4 +1,4 @@
-SquamataBase consists of a collection of modules that manage related classes of data. Currently, there are 4 modules:
+SquamataBase consists of a collection of modules that manage related classes of data. There are 5 modules to be mindful of:
 
 1. The ``Specimen`` module stores data on biological specimens.
 2. The ``FoodRecord`` module stores predator-prey interactions between specimens.
