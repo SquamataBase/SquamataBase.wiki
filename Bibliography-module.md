@@ -1,1 +1,0 @@
-Records in SquamataBase are entered by individual researchers who extract observations from the published literature. The purpose of the Bibliography module is to keep track of these literature sources and ensure that each observation in SquamataBase is linked to an authoritative reference.
