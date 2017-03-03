@@ -68,7 +68,7 @@ Each `Specimen` object has the following attributes:
 - `id`  
 An integer that uniquely identifies the specimen.
 - `taxon`  
-The taxon that the specimen belongs to. This attribute is a reference to the `Taxon` model.
+The taxon that the specimen belongs to. This attribute references a `Taxon` object.
 - `verbatim_name`  
 The verbatim taxon identification as reported in the original reference ([discussed below](#bibliography-module)).
 - `ambiguous`  
