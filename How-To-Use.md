@@ -9,7 +9,7 @@
 
 ## Taxonomy module
 The taxonomy used in SquamataBase is derived from the [Catalogue of Life](http://catalogueoflife.org/col). 
-The `Taxonomy` module contains the `Taxon` model. The `Taxon` model has the following attributes:
+The `Taxonomy` module contains the `Taxon` model. Each `Taxon` object has the following attributes:
 - `col_taxon_id`  
 An integer that uniquely identifies the taxon.
 - `col_identifier`  
@@ -24,25 +24,58 @@ One of either "", "accepted name", or "synonym". Only taxa of rank species or in
 An integer that references the parent taxon in the hierarchy. 
 - `accepted_name_id`  
 An integer that references the currently accepted taxon if `taxon_status` is not valid.
+- `author`  
+The authority that described the taxon
 
 Here is an example of how it can be used.
 
 ```python
 from SquamataBase.Taxonomy.models import Taxon
-# find a specific taxon
+# find a specific taxon. use the get method because it returns a single result
 x = Taxon.objects.get(scientific_name='Colubridae')
 # is it the taxon we wanted?
 x.scientific_name
 # find all taxa that descend from Colubridae
 colubrids = Taxon.objects.get(scientific_name='Colubridae').descendants
-# note that colubrids is an iterable and therefore has a length
+# note that colubrids is an iterable (called a QuerySet) and therefore has a length
 len(colubrids)
+# here is an invalid name. use the filter method because it returns multiple results
+taxa = Taxon.objects.filter(scientific_name='Masticophis flagellum')
+# what valid taxa were formerly known by this name?
+for taxon in taxa:
+    print(taxon.accepted_name, taxon.author)
 ```
 
 The point of having a taxonomy module is to provide an authoritative reference against which we can resolve the identities of specimens that underly the natural history observations stored in SquamataBase.
 
 ## Specimen module
 In the context of the SquamataBase data model, a "specimen" is a collection of biological organisms. It is not synonymous with the notion of an individual organism. In SquamataBase terminology, an individual organism is a "specimen" with a count of 1.
+
+Each `Specimen` object has the following attributes:
+- `id`  
+An integer that uniquely identifies the specimen.
+- `taxon`  
+The taxon that the specimen belongs to. This attribute links to the `Taxon` model.
+- `verbatim_name`  
+The verbatim taxon identification as reported in the original reference ([discussed below](#bibliography-module)).
+- `ambiguous`  
+A boolean flag that indicates whether or not the original identification of the specimen was uncertain.  
+- `count`  
+The number of individual organisms comprising the specimen.
+- `lifestage`  
+The lifestage of the individual(s) comprising the specimen.
+- `sex`  
+The sex of the individual(s) comprising the specimen.
+- `mass`  
+The mass of the individual(s) comprising the specimen.
+- `mass_unit`  
+The unit of measurement for `mass`.
+- `volume`  
+The volume of the individual(s) comprising the specimen.
+- `volume_unit`  
+The unit of measurement for `volume`.
+
+Each specimen may have additional measurements or be associated with vouchers in a natural history collection. These can be accessed using the `measurements` and `vouchers` properties of each `Specimen` object.
 
 ## FoodRecord module
 
