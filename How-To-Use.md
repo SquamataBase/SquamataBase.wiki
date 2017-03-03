@@ -204,6 +204,8 @@ A unique integer id.
 A reference to a `Specimen` doing the eating.
 - `prey`  
 A reference to a `Specimen` being eaten.
+- `ref`  
+A reference to the `Ref` object (the literature source) where the observation was first reported.
 - `basis` <sub><sup>(controlled term:observation_methods)</sup></sub>    
 The evidence used to support the observation (e.g. dissection of a museum voucher specimen).
 - `context` <sub><sup>(controlled term:observation_contexts)</sup></sub>  
@@ -234,6 +236,7 @@ The manner in which the predator subdued the prey after capture (e.g. constricti
 Additional notes recorded by the researcher who entered the observation into the database.
 
 ## Bibliography module
+Every food record in SquamataBase originates from an observation published in the primary literature. The purpose of the `Bibliography` module is to maintain a bibliography of these sources.
 
 ## Geography module
 
