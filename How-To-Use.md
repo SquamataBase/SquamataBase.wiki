@@ -1,12 +1,12 @@
 ## Contents
 
 1. [A primer on modules and models](#primer)
-2. [The Taxonomy module](#taxonomy-module)
-3. [The Specimen module](#specimen-module)
-4. [The FoodRecord module](#foodrecord-module)
-5. [The Bibliography module](#bibliography-module)
-6. [The Geography module](#geography-module)
-7. [The Glossary module](#glossary-module)
+2. [The Glossary module](#glossary-module)
+3. [The Taxonomy module](#taxonomy-module)
+4. [The Specimen module](#specimen-module)
+5. [The FoodRecord module](#foodrecord-module)
+6. [The Bibliography module](#bibliography-module)
+7. [The Geography module](#geography-module)
 
 ## Primer
 A _module_ is a collection of _models_. A model has _attributes_ that contain data. We can create multiple models to separate different types of data, and data in one model can reference data in another. A model _object_ is a particular instance of the model. To make a spreadsheet analogy: the spreadsheet is the model, the columns are the model attributes, and the rows are the model objects.
@@ -19,6 +19,45 @@ in a Terminal window, which launches the Python shell, and then by using the gen
 ```python
 from SquamataBase.[module name].models import [model name]
 ```
+
+## Glossary module
+SquamataBase uses controlled terms for important data attributes whenever possible. These terms are bundled together in a `Glossary` module that contains an `OntologyCollection` model and an `OntologyTerm` model. The `OntologyCollection` model separates controlled terms into logical categories and each controlled term, an `OntologyTerm` object, belongs to such a collection. 
+
+Each `OntologyCollection` object has:
+- `id`  
+A unique integer id.
+- `collection_name`  
+A name that describes terms in the collection.
+
+And each `OntologyTerm` object has:
+- `id`  
+A unique integer id.
+- `collection`  
+A reference to the `OntologyCollection` that the term belongs to.
+- `term`  
+The actual term.
+- `definition`  
+The definition of the term.
+- `parent`  
+If applicable, a reference to another `OntologyTerm` object that encapsulates the current object. For example, a habitat term like "arid shrubland" could be grouped under a more generic habitat term like "terrestrial".
+
+Different `OntologyTerm` objects can be related in potentially complex ways. Therefore, we define an `OntologyRelationship` model whose objects have:
+- `id`  
+A unique integer id.
+- `relationship_name`  
+A descriptive name that describes the relationship.
+- `definition`  
+A definition of the relationship.
+
+And an `OntologyHasRelationship` model to describe relationships between terms. Relationships between terms are directed: that is, there is a relationship _from_ term "A" _to_ term "B". Such a relationship does not imply the converse relationship. An `OntologyHasRelationship` object has:
+- `id`  
+A unique integer id.
+- `ontology_from`  
+A reference to the `OntologyTerm` object that begins the relationship.
+- `ontology_to`  
+A reference to the `OntologyTerm` object that ends the relationship.
+- `relationship`  
+A reference to the `OntologyRelationship` object describing the relationship between the two terms.
 
 ## Taxonomy module
 The taxonomy used in SquamataBase is derived from the [Catalogue of Life](http://catalogueoflife.org/col). 
@@ -174,9 +213,9 @@ A reference to the `Locality` where the predation event occurred.
 - `event_date`  
 The date the predation took place.
 - `start_time`  
-When did predation begin?
+The time predation began.
 - `end_time`  
-When did predation end?
+The time predation ended.
 - `habitat` (controlled term)  
 The foraging habitat where predation occurred (e.g. terrestrial).
 - `verbatim_habitat`  
