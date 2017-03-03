@@ -97,7 +97,7 @@ specimen.measurements
 specimen.vouchers
 ```
 
-This particular specimen has additional measurements and is represented by a voucher specimen. Because each specimen can be associated with multiple measurements and multiple vouchers, these data are actually stored in two additional model objects called `SpecimenMeasurement` and `SpecimenVoucher`. Both objects are very simple.
+This particular specimen has additional measurements and is represented by a voucher specimen. Because each specimen can be associated with multiple measurements and multiple vouchers, these data are actually stored in two additional models called `SpecimenMeasurement` and `SpecimenVoucher`. Both models are fairly simple.
 Each `SpecimenMeasurement` object has:
 - `id`  
 A unique integer id.
@@ -120,7 +120,7 @@ A reference to the `Specimen` object it is associated with.
 - `voucher`  
 A reference to the `Voucher` object it is associated with.
 
-We haven't discussed `Voucher` objects but they are stand-alone data objects each having:
+Each `Voucher` object has:
 - `id`  
 A unique integer id.
 - `museum`  
