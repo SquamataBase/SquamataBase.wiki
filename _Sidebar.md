@@ -1,5 +1,6 @@
 - [Home](https://github.com/SquamataBase/SquamataBase/wiki/)
-
+- [Getting Started](https://github.com/SquamataBase/SquamataBase/wiki/Getting-Started)
+- [How To Use](https://github.com/SquamataBase/SquamataBase/wiki/How-To-Use)
 - [[The SquamataBase Data Model|https://github.com/SquamataBase/SquamataBase/wiki/The-SquamataBase-Data-Model]]
     - [[The Specimen module|https://github.com/SquamataBase/SquamataBase/wiki/Specimen-module]]
     - [[The FoodRecord module|https://github.com/SquamataBase/SquamataBase/wiki/FoodRecord-module]]
