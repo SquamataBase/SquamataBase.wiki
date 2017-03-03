@@ -122,6 +122,8 @@ The number of individual organisms comprising the specimen.
 The lifestage of the individual(s) comprising the specimen.
 - `sex` (controlled term:sexes)  
 The sex of the individual(s) comprising the specimen.
+- `anatomical_part` (controlled term:organism_components)  
+The component of the individual(s) comprising the specimen (e.g. whole body, skeletal remains, scat).
 - `mass`  
 The mass of the individual(s) comprising the specimen.
 - `mass_unit` (controlled term:measurement_units)  
