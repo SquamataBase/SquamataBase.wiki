@@ -1,1 +1,0 @@
-A specimen in this context is a set of individual organisms (i.e. a "specimen" is not equivalent to a single biological individual).
