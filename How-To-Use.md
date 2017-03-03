@@ -152,7 +152,41 @@ An address.
 `Specimen` objects don't have a lot of context by themselves. Instead, we are typically interested in the natural history observations recorded for specimens. That brings us to the "food record" module.
 
 ## FoodRecord module
-A "food record" is a predator-prey observation: one specimen (the predator) is observed eating another specimen (the prey).
+A "food record" is a predator-prey interaction between specimens. Each `FoodRecord` object consists of:
+- `id`  
+A unique integer id.
+- `predator`  
+A reference to a `Specimen` doing the eating.
+- `prey`  
+A reference to a `Specimen` being eaten.
+- `basis` (controlled term)    
+The evidence used to support the observation (e.g. dissection of a museum voucher specimen).
+- `context` (controlled term)  
+Whether the observation was directly observed or inferred from evidence after the fact.
+- `conditions` (controlled term)  
+Whether the observation took place under natural or captive conditions.
+- `outcome` (controlled term)  
+The outcome of the predator-prey interaction (e.g. was the prey eaten or did it manage to escape?).
+- `ingestion_direction` (controlled term)  
+The orientation in which the prey was eaten (e.g. headfirst).
+- `locality`  
+A reference to the `Locality` where the predation event occurred.
+- `event_date`  
+The date the predation took place.
+- `start_time`  
+When did predation begin?
+- `end_time`  
+When did predation end?
+- `habitat` (controlled term)  
+The foraging habitat where predation occurred (e.g. terrestrial).
+- `verbatim_habitat`  
+The actual (usually more detailed) habitat description provided in the original reference.
+- `prey_capture_mode` (controlled term)  
+The manner in which the predator captured the prey (e.g. ambush).
+- `prey_handle_mode` (controlled term)  
+The manner in which the predator subdued the prey after capture (e.g. constriction).
+- `remarks`  
+Additional notes recorded by the researcher who entered the observation into the database.
 
 ## Bibliography module
 
