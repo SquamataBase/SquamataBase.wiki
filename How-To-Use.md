@@ -11,6 +11,15 @@
 ## Primer
 A _module_ is a collection of _models_. A model has _attributes_ that contain data. We can create multiple models to separate different types of data, and data in one model can reference data in another. A model _object_ is a particular instance of the model. To make a spreadsheet analogy: the spreadsheet is the model, the columns are the model attributes, and the rows are the model objects.
 
+We access SquamataBase modules and models from Python first by typing 
+```bash
+squamatabase
+``` 
+in a Terminal window, which launches the Python shell, and then by using the general syntax
+```python
+from SquamataBase.[module name].models import [model name]
+```
+
 ## Taxonomy module
 The taxonomy used in SquamataBase is derived from the [Catalogue of Life](http://catalogueoflife.org/col). 
 The `Taxonomy` module contains the `Taxon` model. Each `Taxon` object has the following attributes:
