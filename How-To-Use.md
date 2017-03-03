@@ -135,9 +135,9 @@ A unique integer id.
 - `museum`  
 A reference to a `Museum`.
 - `catalog_number`  
-The museum's accession code that uniquely identifies the voucher in their collection. 
+The accession code that uniquely identifies the voucher in the museum collection. 
 - `field_number`  
-The code assigned to the voucher by the collector before it was officially accessioned in the museum's collection.
+The code assigned to the voucher by the collector before it was officially accessioned in the museum collection.
 
 And finally a `Museum` object has:
 - `id`  
