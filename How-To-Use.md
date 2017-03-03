@@ -75,7 +75,46 @@ The volume of the individual(s) comprising the specimen.
 - `volume_unit`  
 The unit of measurement for `volume`.
 
-Each specimen may have additional measurements or be associated with vouchers in a natural history collection. These can be accessed using the `measurements` and `vouchers` properties of each `Specimen` object.
+Each specimen may have additional measurements or be associated with vouchers in a natural history collection. These can be accessed using the `measurements` and `vouchers` properties of each `Specimen` object. Here are some examples:
+
+```python
+from SquamataBase.Specimen.models import Specimen
+# fetch an arbitrary specimen
+specimen = Specimen.objects.get(id=2)
+# what taxon does it belong to?
+specimen.taxon
+# is it a single individual?
+specimen.count
+# yes, how much does it weigh?
+specimen.mass
+# no mass, but are there other measurements?
+specimen.measurements
+# are there vouchers in a museum somewhere?
+specimen.vouchers
+```
+
+This particular specimen has additional measurements and is represented by a voucher specimen. Because each specimen can be associated with multiple measurements and multiple vouchers, these data are actually stored in two additional model objects called `SpecimenMeasurement` and `SpecimenVoucher`. Both objects are very simple.
+Each `SpecimenMeasurement` object has a:
+- `id`  
+A unique integer id.
+- `specimen`  
+A reference to the `Specimen` object it is associated with.
+- `measurement_type`  
+The type of measurement it represents.
+- `measurement_value`  
+The actual measurement.
+- `measurement_unit`  
+The units of measurement.
+- `verbatim_value`  
+The measurement value as reported in the original data source.
+
+And each `SpecimenVoucher` object has a:
+- `id`  
+A unique integer id.
+- `specimen`  
+A reference to the `Specimen` object it is associated with.
+- `voucher`  
+A reference to the `Voucher` object it is associated with.
 
 ## FoodRecord module
 
