@@ -235,7 +235,30 @@ The manner in which the predator subdued the prey after capture (e.g. constricti
 - `remarks`  
 Additional notes recorded by the researcher who entered the observation into the database.
 
+Here is an example where we filter food records to contain only those observations where colubrid snakes are predators
+```python
+from SquamataBase.Taxonomy.models import Taxon
+from SquamataBase.FoodRecord.models import FoodRecord
+# find a specific taxon.
+x = Taxon.objects.get(scientific_name='Colubridae')
+# find all taxa that descend from Colubridae
+colubrids = Taxon.objects.get(scientific_name='Colubridae').descendants
+# find all food records where the predator is a colubrid
+food_recs = FoodRecord.objects.filter(predator__taxon__in=colubrids)
+```
+
+All food records in SquamataBase are associated with a publication. These are stored as references in the `Bibliography` module.
+
 ## Bibliography module
-Every food record in SquamataBase originates from an observation published in the primary literature. The purpose of the `Bibliography` module is to maintain a bibliography of these sources. Literature sources are stored in a model simply called `Ref`.
+Every food record in SquamataBase originates from an observation published in the primary literature. The purpose of the `Bibliography` module is to maintain a bibliography of these sources. Each `FoodRecord` object maintains a reference to a literature source, stored in a model object called `Ref`.
+
+A `Ref` object has only two attributes:
+- `id`  
+A unique integer id.
+- `ref_type` <sub><sup>(controlled term:publication_type)</sup></sub>  
+A reference that is used to dispatch to either a `JournalArticle`, `Book`, or `BookChapter` object.
+
+These separate models contain (undocumented) citation fields that are unique to their respective publication types.
 
 ## Geography module
+Food records in SquamataBase are frequently linked to geographic localities. The `Geography` module contains models that 
