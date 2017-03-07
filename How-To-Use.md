@@ -255,7 +255,7 @@ Every food record in SquamataBase originates from an observation published in th
 A `Ref` object has only two attributes:
 - `id`  
 A unique integer id.
-- `ref_type` <sub><sup>(controlled term:publication_type)</sup></sub>  
+- `ref_type` <sub><sup>(controlled term:publication_types)</sup></sub>  
 A reference that is used to dispatch to either a `JournalArticle`, `Book`, or `BookChapter` object.
 
 These separate models contain (undocumented) citation fields that are unique to their respective publication types.
