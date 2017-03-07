@@ -5,7 +5,7 @@ To use SquamataBase you will need:
 + [SQLite](https://sqlite.org) (3.7.3+)
 + [SpatiaLite](http://www.gaia-gis.it/gaia-sins/) (4.3.0a+)
 
-Detailed installation instructions for different platforms can be found on the websites for each required dependency. 
+Detailed installation instructions can be found on the websites of each required dependency. 
 
 **NOTE:** It is _highly recommended_ way to satisfy the SpatiaLite dependency using the spatialite-tools library. To satisfy this dependency, first install [libspatialite](https://www.gaia-gis.it/fossil/libspatialite/index). Afterwards, install [spatialite-tools](https://www.gaia-gis.it/fossil/spatialite-tools/index), which is built on top of libspatialite. This ensures that SQLite and SpatiaLite communicate nicely.
 
