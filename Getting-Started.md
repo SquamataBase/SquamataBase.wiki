@@ -4,7 +4,7 @@ To use SquamataBase you will need:
 + [Django](https://www.djangoproject.com) (1.10.5+), django-autocomplete-light (3.0.15+), django-nested-admin (3.2.1+)
 + [SQLite](https://sqlite.org) (3.7.3+)
 + [SpatiaLite](http://www.gaia-gis.it/gaia-sins/) (4.3.0a+)
-+ (Git)[https://git-scm.com/]
++ [Git](https://git-scm.com/)
 
 Detailed installation instructions can be found on the websites of each required dependency. 
 
