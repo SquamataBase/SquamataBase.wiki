@@ -261,4 +261,33 @@ A reference that is used to dispatch to either a `JournalArticle`, `Book`, or `B
 These separate models contain (undocumented) citation fields that are unique to their respective publication types.
 
 ## Geography module
-Food records in SquamataBase are frequently linked to geographic localities. The `Geography` module contains models that 
+Food records in SquamataBase are frequently linked to geographic localities. The `Geography` module contains models that store spatial attributes and enforce spatial validity of food record occurrences.
+
+The most relevant model objects are `Locality` objects, which each `FoodRecord` references. A `Locality` object
+has the following attributes:
+- `id`  
+A unique integer id.
+- `adm0`  
+Country.
+- `adm1`  
+State.
+- `adm2`  
+County.
+- `named_place`  
+An official place name such as a national park or town.
+- `dirtmap`  
+A mud map such as "5 miles ESE of Animas on route 9".
+- `verbatim_coordinates`  
+Geographic coordinates reported in the original publication.
+- `verbatim_srid`  
+Geographic datum that the verbatim coordinates are based off of.
+- `point`  
+Geographic coordinates in decimal degrees using the WGS84 datum. This field is populated automatically.
+- `elevation_start`  
+Minimum elevation at the locality.
+- `elevation_end`  
+Maximum elevation at the locality.
+- `elevation_unit`  
+Elevation measurement unit.
+- `verbatim_elevation`  
+Elevation as reported in the original publication.
