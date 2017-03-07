@@ -268,11 +268,11 @@ has the following attributes:
 - `id`  
 A unique integer id.
 - `adm0`  
-The country where the locality occurs.
+The country where the locality occurs. This is a reference to an `AdmUnit` object which stores official administrative names from geonames.org.
 - `adm1`  
-The state (province, department, etc.) where the locality occurs.
+The state (province, department, etc.) where the locality occurs. This is a reference to an `AdmUnit` object which stores official administrative names from geonames.org.
 - `adm2`  
-The county (municipality, etc.) where the locality occurs.
+The county (municipality, etc.) where the locality occurs. This is a reference to an `AdmUnit` object which stores official administrative names from geonames.org.
 - `named_place`  
 An official place name such as a national park or town.
 - `dirtmap`  
@@ -291,3 +291,12 @@ Maximum elevation at the locality.
 Elevation measurement unit.
 - `verbatim_elevation`  
 Elevation as reported in the original publication.
+
+Note that by default a `Locality` object will not be saved if the geographic coordinates do fall within the administrative boundaries where the locality is listed as occurring. This behavior can be changed by modifying the `settings_local.py` file and changing the line that reads
+```python
+VALIDATE_COORDINATES = True
+```
+to
+```python
+VALIDATE_COORDINATES = False
+```
