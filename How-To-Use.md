@@ -268,11 +268,11 @@ has the following attributes:
 - `id`  
 A unique integer id.
 - `adm0`  
-Country.
+The country where the locality occurs.
 - `adm1`  
-State.
+The state (province, department, etc.) where the locality occurs.
 - `adm2`  
-County.
+The county (municipality, etc.) where the locality occurs.
 - `named_place`  
 An official place name such as a national park or town.
 - `dirtmap`  
@@ -282,12 +282,12 @@ Geographic coordinates reported in the original publication.
 - `verbatim_srid`  
 Geographic datum that the verbatim coordinates are based off of.
 - `point`  
-Geographic coordinates in decimal degrees using the WGS84 datum. This field is populated automatically.
+Standardized geographic coordinates in decimal degrees using the WGS84 datum. This field is populated automatically.
 - `elevation_start`  
 Minimum elevation at the locality.
 - `elevation_end`  
 Maximum elevation at the locality.
-- `elevation_unit`  
+- `elevation_unit` <sub><sup>(controlled term:meaurement_units)</sup></sub>  
 Elevation measurement unit.
 - `verbatim_elevation`  
 Elevation as reported in the original publication.
