@@ -249,7 +249,7 @@ food_recs = FoodRecord.objects.filter(predator__taxon__in=colubrids)
 
 All food records in SquamataBase are associated with a publication. These are stored as references in the `Bibliography` module.
 
-## Bibliography module
+## Bibliography module 
 Every food record in SquamataBase originates from an observation published in the primary literature. The purpose of the `Bibliography` module is to maintain a bibliography of these sources. Each `FoodRecord` object maintains a reference to a literature source, stored in a model object called `Ref`.
 
 A `Ref` object has only two attributes:
